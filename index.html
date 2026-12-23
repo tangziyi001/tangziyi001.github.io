@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ziyi Tang</title>
-<meta name="description" content="Lifelong student of art and intelligence. Essays, a visual atlas, music as _ZETA and work at Runway.">
+<meta name="description" content="Lifelong student of art and intelligence. Work at Runway, music as _ZETA, a museum collection and essays.">
 <meta property="og:title" content="Ziyi Tang">
 <meta property="og:description" content="Lifelong student of art and intelligence">
 <meta property="og:type" content="website">
@@ -44,9 +44,12 @@
 .profiles img{border-radius:50%;flex:none}
 @media(max-width:820px){#music .profiles{grid-template-columns:minmax(0,1fr)}.profiles a{font-size:22px;gap:14px}.profiles img{width:64px;height:64px}.profiles small{font-size:14px}}
 @media(max-width:720px){#work .acm-cover{font-size:clamp(13px,3.6vw,21px);margin-bottom:6px}}
+#atlas .atlas-link{margin-top:36px;border-top:1px solid #ccc}
+#atlas .atlas-link h2{font-size:clamp(36px,5vw,68px);line-height:1.04;letter-spacing:-.05em}
+@media(max-width:620px){#atlas .atlas-link>div:first-child{display:block}#atlas .atlas-link h2{font-size:clamp(30px,8.5vw,46px)}#atlas .atlas-link p{margin:9px 0}}
 </style></head><body id="top">
 <header class="wrap"><a class="brand" href="#top" aria-label="Ziyi Tang home"><img src="mark.svg" width="42" height="38" alt=""></a>
-<button class="menu" aria-controls="nav" aria-expanded="false" hidden>Menu</button><nav id="nav"><a href="#work">Work</a><a href="#essays">Essays</a><a href="atlas.html">Atlas</a><a href="#music">Music</a><a href="#about">About</a></nav></header>
+<button class="menu" aria-controls="nav" aria-expanded="false" hidden>Menu</button><nav id="nav"><a href="#work">Work</a><a href="#music">Music</a><a href="atlas.html">Museum Collection</a><a href="#essays">Essays</a><a href="#about">About</a></nav></header>
 <main>
 <div class="cover wrap">
 <div class="intro">
@@ -68,20 +71,21 @@
 <div class="previews"><a href="https://runway.com/news/research/towards-instant-video-generation"><img class="thumb" src="previews/realtime.webp" alt="Towards Instant Video Generation" loading="lazy">Technical Blog<span class="source">Runway Research</span></a><a href="https://dl.acm.org/doi/full/10.1145/3829334.3849472"><span class="acm-cover">Real-Time, Interactive<br>Video Generation</span>Paper<span class="source">ACM · 2026</span></a></div></article>
 <article id="worlds"><small><span>Runway</span>2025–26</small><div><h3>GWM Worlds</h3><p>Core contributor. Interactive worlds from a single image.</p></div><div class="previews"><a href="https://runway.com/research/introducing-runway-gwm-1#worlds-section"><img class="thumb" src="previews/worlds1.webp" alt="" loading="lazy">Worlds 1<span class="source">Runway Research</span></a><a href="https://runway.com/research/introducing-gwm-worlds-2"><img class="thumb" src="previews/worlds2.webp" alt="" loading="lazy">Worlds 2<span class="source">Runway Research</span></a></div></article>
 <article><small><span>Runway</span>2025</small><div><h3>Gen-4 References</h3><p>Core contributor. Subject consistency across generated images.</p></div><div class="previews"><a href="https://runway.com/research/introducing-runway-gen-4"><img class="thumb" src="previews/gen4.webp" alt="" loading="lazy">Gen-4<span class="source">Runway Research</span></a></div></article><article><small><span>Meta</span>2021–24</small><div><h3>Neuromotor Wristband</h3><p>Core contributor at CTRL-Labs. Decoding handwriting from muscle signals at the wrist.</p></div><div class="previews"><a href="https://www.nature.com/articles/s41586-025-09255-w"><img class="paper" src="previews/nature.webp" alt="" loading="lazy">Neuromotor interface for human–computer interaction<span class="source">Nature · 2025</span></a></div></article></section>
-<section id="atlas">
-<a class="atlas-link" href="atlas.html">
-<div><h2>Atlas</h2><p>A timeline of Western painting</p><span>Open atlas</span></div>
-<img class="museum" src="rouen.webp" loading="lazy" width="1536" height="864" alt="Two of Monet’s paintings of Rouen Cathedral, side by side in Washington">
-</a></section>
-<section id="essays"><h2 id="writing">Essays</h2>
-<a class="row feature" href="duality.html"><small>Mar 2026</small><span>Building Without “Duality”<em>Two years at Runway have made me suspicious of the word “mine.”</em></span><small>Work</small></a>
-</section>
 <section id="music"><h2>Music</h2>
 <p>I produce melodic house and techno as _ZETA.</p>
 <div class="profiles">
 <a href="https://soundcloud.com/zeta-technoob"><img src="previews/zeta.webp" alt="" width="84" height="84" loading="lazy"><span>_ZETA Music<small>SoundCloud · zeta-technoob</small></span></a>
 <a href="https://www.instagram.com/_zetamusic/"><img src="previews/zeta-ig.webp" alt="" width="84" height="84" loading="lazy"><span>_ZETA<small>Instagram · @_zetamusic</small></span></a>
 </div></section>
+<section id="atlas">
+<a class="atlas-link" href="atlas.html">
+<div><h2>Museum Collection</h2><p>A timeline of Western painting</p><span>View collection</span></div>
+<img class="museum" src="rouen.webp" loading="lazy" width="1536" height="864" alt="Two of Monet’s paintings of Rouen Cathedral, side by side in Washington">
+</a></section>
+<section id="essays"><h2 id="writing">Essays</h2>
+<a class="row feature" href="duality.html"><small>Mar 2026</small><span>Building Without “Duality”<em>Two years at Runway have made me suspicious of the word “mine.”</em></span><small>Work</small></a>
+</section>
+
 
 <section id="about"><h2>About</h2><div class="about"><p>I live in New York. I work on world models and robotics at <a href="https://runway.com/product/robotics">Runway</a> and make music as <a href="#music">_ZETA</a>.</p>
 <p>Previously at Meta, on neural interfaces at CTRL-Labs and recommendations for Instagram Reels.</p><p class="links"><a href="learning.html">Courses &amp; certificates</a><a href="https://www.linkedin.com/in/ziyitang">Get in touch</a></p></div></section>
