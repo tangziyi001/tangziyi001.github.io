@@ -6,11 +6,30 @@
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css?v=4">
 <script defer src="nav.js"></script>
 <link rel="stylesheet" href="atlas.css">
-</head><body id="top">
+<style>
+#pair{display:block;aspect-ratio:16/9}
+#pair .original,#pair .original img,.street img{width:100%;height:auto;display:block}
+#pair:not(.overlay) .detail,#pair.overlay .original{display:none}
+#pair.overlay{aspect-ratio:1.26;--width:50%}
+#pair .detail{position:absolute;top:0;bottom:0;left:50%;width:var(--width);transform:translateX(-50%);background:url("rouen.webp") 88.25% 50% / 370.37% auto no-repeat}
+#pair .detail.lit{background-position:11.65% 50%;clip-path:inset(0 0 0 var(--split))}
+#pair.overlay input{width:calc(var(--width) + 32px);margin:auto;touch-action:pan-y}
+#pair.overlay:after{left:calc(25% + var(--split) * .5)}
+#painting .plate{height:auto}
+#painting .plate img{width:100%;height:auto;max-height:none}
+.street{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.street a{display:block}
+.city .street figure{position:static;margin:0}
+.city .street{position:sticky;top:30px}
+.city .street figcaption{margin-top:9px}
+.photos{font:15px/1.5 Arial,sans-serif;color:#535359;margin:12px 0 0;letter-spacing:0}
+@media(max-width:800px){.city .street{position:static;margin-bottom:34px}}
+@media(max-width:620px){#pair.overlay{aspect-ratio:.764;--width:82.5%}#pair.overlay:after{left:calc(8.75% + var(--split) * .825)}}
+</style></head><body id="top">
 <header class="wrap"><a class="brand" href="index.html#top" aria-label="Ziyi Tang home"><img src="mark.svg" width="42" height="38" alt=""></a>
 <button class="menu" aria-controls="nav" aria-expanded="false" hidden>Menu</button><nav id="nav"><a href="index.html#work">Work</a><a href="index.html#essays">Essays</a><a href="index.html#notes">Notes</a><a href="#top" aria-current="page">Atlas</a><a href="index.html#music">Music</a><a href="index.html#about">About</a></nav></header>
 <main class="wrap atlas">
-<div class="mast"><h1>Atlas</h1><div class="links"><a href="#painting">Painting</a><a href="#architecture">Architecture</a></div></div>
+<div class="mast"><div><h1>Atlas</h1><p class="photos">Photographs by Ziyi Tang</p></div><div class="links"><a href="#painting">Painting</a><a href="#architecture">Architecture</a></div></div>
 <div class="study">
 <div class="intro-study">
 <small>Claude Monet · 1894</small>
@@ -19,44 +38,33 @@
 <button id="compare" hidden aria-pressed="false" aria-controls="pair">Compare light</button>
 </div>
 <figure>
-<div class="diptych" id="pair">
-<img src="shade.webp" width="1067" height="1650" alt="Violet and blue shadows across the west façade of Rouen Cathedral">
-<img src="sun.webp" width="1080" height="1648" alt="Monet’s second view, with the stone lit in pale yellow and ivory">
+<div id="pair">
+<a class="original" href="rouen.webp"><img src="rouen.webp" width="1536" height="864" alt="Two paintings of the west façade of Rouen Cathedral hanging together at the National Gallery of Art. Sunlight on the left, blue shadows on the right."></a>
+<div class="detail" aria-hidden="true"></div><div class="detail lit" aria-hidden="true"></div>
 <input type="range" min="0" max="100" value="50" aria-label="Reveal the sunlit façade from the right" hidden>
 </div>
-<figcaption><a href="https://www.nga.gov/artworks/46524-rouen-cathedral-west-facade">West Façade</a> &amp; <a href="https://www.nga.gov/artworks/46654-rouen-cathedral-west-facade-sunlight">West Façade, Sunlight</a> · National Gallery of Art, Washington</figcaption>
+<figcaption><a href="https://www.nga.gov/artworks/46654-rouen-cathedral-west-facade-sunlight">West Façade, Sunlight</a> &amp; <a href="https://www.nga.gov/artworks/46524-rouen-cathedral-west-facade">West Façade</a> · National Gallery of Art, Washington</figcaption>
 </figure>
 </div>
 <section id="painting"><h2>Painting</h2>
 <div class="gallery">
 <figure>
-<a class="plate" href="piero.webp"><img src="piero.webp" loading="lazy" width="1120" height="787" alt="The painted profiles of Battista Sforza and Federico da Montefeltro face each other across two panels"></a>
-<figcaption><small>c. 1473–75 · Italian Renaissance</small><h3>The Duke and Duchess of Urbino</h3><p>Piero della Francesca · <a href="https://www.uffizi.it/en/artworks/the-duke-and-duchess-of-urbino-federico-da-montefeltro-and-battista-sforza">Uffizi</a></p>
-<p>Follow the horizon across the gap.</p></figcaption>
+<a class="plate" href="couture.webp"><img src="couture.webp" loading="lazy" width="1536" height="864" alt="Visitors standing below the gilt frame of Thomas Couture’s banquet scene"></a>
+<figcaption><small>1847 · Paris</small><h3 lang="fr">Romains de la décadence</h3><p>Thomas Couture · <a href="https://www.musee-orsay.fr/en/artworks/romains-de-la-decadence-9493">Musée d’Orsay</a></p></figcaption>
 </figure>
 <figure>
-<a class="plate" href="pearl.webp"><img src="pearl.webp" loading="lazy" width="1120" height="1326" alt="A girl in blue and yellow turns over her shoulder, a glint of light at her ear"></a>
-<figcaption><small>c. 1665 · Dutch Golden Age</small><h3>Girl with a Pearl Earring</h3><p>Johannes Vermeer · <a href="https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/">Mauritshuis</a></p>
-<p>Where does the pearl end?</p></figcaption>
-</figure>
-<figure>
-<a class="plate" href="sargent.webp"><img src="sargent.webp" loading="lazy" width="964" height="1650" alt="Madame Gautreau in profile, in a black evening gown with jeweled straps"></a>
-<figcaption><small>1883–84 · Gilded Age</small><h3>Madame X</h3><p>John Singer Sargent · <a href="https://www.metmuseum.org/art/collection/search/12127">The Met</a></p>
-<p>At the Paris Salon, one strap hung off her shoulder. Sargent painted it back in place.</p></figcaption>
-</figure>
-<figure>
-<a class="plate" href="irises.webp"><img src="irises.webp" loading="lazy" width="1120" height="865" alt="A single white iris among blue irises in a dense green garden"></a>
-<figcaption><small>1889 · Post-Impressionism</small><h3>Irises</h3><p>Vincent van Gogh · <a href="https://www.getty.edu/art/collection/object/103JNH">Getty</a></p>
-<p>Cover the white iris.</p></figcaption>
+<a class="plate" href="sahara.webp"><img src="sahara.webp" loading="lazy" width="1536" height="864" alt="Guillaumet’s Sahara on a blue wall, the caravan almost lost in the light at the horizon"></a>
+<figcaption><small>1867 · Paris</small><h3 lang="fr">Le Sahara</h3><p>Gustave Guillaumet · <a href="https://www.musee-orsay.fr/en/artworks/le-sahara-9121">Musée d’Orsay</a></p></figcaption>
 </figure>
 </div>
 <a class="row" href="mondrian.html"><small>1942–43</small><span>Mondrian in New York</span><small>Note</small></a>
 </section>
 <section id="architecture"><h2>Architecture</h2>
 <div class="city">
-<figure><img src="terminal.webp" loading="lazy" width="1112" height="1310" alt="Shafts of daylight cross Grand Central’s Main Concourse above passengers">
-<figcaption>Grand Central Terminal · <a href="https://commons.wikimedia.org/wiki/File:Grand_Central_light_rays.jpg">New York Central Lines Magazine, May 1923</a></figcaption>
-</figure>
+<div class="street">
+<figure><a href="centre.webp"><img src="centre.webp" loading="lazy" width="864" height="1536" alt="Looking up through the central arch of the Manhattan Municipal Building"></a><figcaption>1 Centre Street</figcaption></figure>
+<figure><a href="spruce.webp"><img src="spruce.webp" loading="lazy" width="864" height="1536" alt="The rippled steel façade of 8 Spruce Street above downtown Manhattan"></a><figcaption>8 Spruce Street</figcaption></figure>
+</div>
 <div class="walk"><h3>New York</h3>
 <ol>
 <li><small>1832</small><div><a href="https://merchantshouse.org/about/">Merchant’s House</a><p>Federal outside. Greek Revival inside.</p></div></li>
@@ -64,6 +72,7 @@
 <li><small>1846</small><div><a href="https://www.trinitywallstreet.org/">Trinity Church</a><p>Gothic Revival</p></div></li>
 <li><small>1911</small><div><a href="https://www.nypl.org/about/locations/schwarzman/facts">New York Public Library</a><p>Beaux-Arts · Carrère &amp; Hastings</p></div></li>
 <li><small>1913</small><div><a href="https://s-media.nyc.gov/agencies/lpc/lp/0266.pdf">Grand Central Terminal</a><p>Beaux-Arts · Reed &amp; Stem, Warren &amp; Wetmore</p></div></li>
+<li><small>1914</small><div><a href="https://www.nyc.gov/site/dcas/business/dcasmanagedbuildings/david-n-dinkins-manhattan-municipal-building.page">Manhattan Municipal Building</a><p>McKim, Mead &amp; White</p></div></li>
 <li><small>1930</small><div><a href="https://s-media.nyc.gov/agencies/lpc/lp/0992.pdf">Chrysler Building</a><p>Art Deco · William Van Alen</p></div></li>
 <li><small>1952</small><div><a href="https://www.som.com/news/building-of-the-day-lever-house/">Lever House</a><p>International Style · SOM</p></div></li>
 <li><small>1958</small><div><a href="https://sah-archipedia.org/buildings/NY-01-061-0005">Seagram Building</a><p>International Style · Mies van der Rohe and Philip Johnson</p></div></li>

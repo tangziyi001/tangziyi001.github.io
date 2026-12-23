@@ -8,7 +8,13 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css?v=4">
 <script defer src="nav.js"></script>
-</head><body id="top">
+<style>
+#work{padding-top:clamp(25px,3.5vw,52px);border-top:1px solid #d2d2ce}
+#praxis .links{gap:8px clamp(14px,1.55vw,24px)}
+#praxis .links a{white-space:nowrap}
+#atlas .atlas-link{border-top:0;margin-top:clamp(12px,2vw,32px)}
+.museum{display:block;width:100%;height:auto;min-width:0}
+</style></head><body id="top">
 <header class="wrap"><a class="brand" href="#top" aria-label="Ziyi Tang home"><img src="mark.svg" width="42" height="38" alt=""></a>
 <button class="menu" aria-controls="nav" aria-expanded="false" hidden>Menu</button><nav id="nav"><a href="#work">Work</a><a href="#essays">Essays</a><a href="#notes">Notes</a><a href="atlas.html">Atlas</a><a href="#music">Music</a><a href="#about">About</a></nav></header>
 <main>
@@ -26,13 +32,16 @@
 </div></div>
 <script defer src="strings.js"></script>
 <div class="wrap">
+<section id="work"><h2 id="research">Work</h2>
+<article id="praxis"><small>2026</small><div><h3>Praxis-1</h3><p>I led Praxis-1, an open-weight model that predicts video and robot actions together.</p>
+<div class="links"><a href="https://runway.com/product/praxis">Project</a><a href="https://arxiv.org/pdf/2612.04352">Technical Report</a><a href="https://arxiv.org/abs/2612.04352">arXiv</a><a href="https://github.com/runwayml/praxis-1-oss">Code</a></div>
+</div><a class="plot" href="endpoint.html"><span>XYZ endpoint error</span><div>Recorded future <b>1.14 cm</b></div><i></i><div>Predicted future <b>5.71 cm</b></div><i></i></a></article>
+<article id="worlds"><small>2025</small><div><h3>GWM Worlds</h3><p>A world you can move through, generated from a single image.</p><a href="https://www.linkedin.com/posts/ziyitang_so-thrilled-to-share-our-latest-research-activity-7405063524844195840-RRk6">Demo</a></div></article>
+<article><small>2025</small><div><h3>Gen-4 References</h3><p>I led work on keeping subjects consistent across generated images.</p><a href="https://runwayml.com/research/introducing-runway-gen-4">Gen-4</a></div></article><article><small>2021–24</small><div><h3>CTRL-Labs</h3><p>Decoding handwriting from muscle signals at the wrist.</p></div></article></section>
 <section id="atlas">
 <a class="atlas-link" href="atlas.html">
 <div><h2>Atlas</h2><p>Painting &amp; architecture</p><span>Open atlas</span></div>
-<div class="diptych">
-<img src="shade-small.webp" width="580" height="897" alt="Monet’s Rouen Cathedral in violet and blue">
-<img src="sun-small.webp" width="580" height="885" alt="The same façade in sunlight">
-</div>
+<img class="museum" src="rouen.webp" loading="lazy" width="1536" height="864" alt="Two of Monet’s paintings of Rouen Cathedral, side by side in Washington">
 </a></section>
 <section id="essays"><h2 id="writing">Essays</h2>
 <a class="row feature" href="duality.html"><small>Mar 2026</small><span>Building Without “Duality”<em>Two years at Runway have made me suspicious of the word “mine.”</em></span><small>Work</small></a>
@@ -50,12 +59,7 @@
 <a href="https://www.instagram.com/_zetamusic/reel/DT4eLjBjgU-/">诸法空相 · The Heart Sutra <small>2026</small></a>
 <a href="https://www.instagram.com/_zetamusic/reel/C9p5uf9v5uG/">Melodic techno with cinematic pads <small>2024</small></a>
 <a href="https://www.instagram.com/_zetamusic/reel/CxwNZGdvscx/">Melodic house sketch <small>2023</small></a></div></section>
-<section id="work"><h2 id="research">Work</h2>
-<article id="praxis"><small>2026</small><div><h3>Praxis-1</h3><p>I led Praxis-1, an open-weight model that predicts video and robot actions together.</p>
-<div class="links"><a href="https://runway.com/product/praxis">Project</a><a href="https://arxiv.org/abs/2612.04352">Paper</a><a href="https://github.com/runwayml/praxis-1-oss">Code</a></div>
-</div><a class="plot" href="endpoint.html"><span>XYZ endpoint error</span><div>Recorded future <b>1.14 cm</b></div><i></i><div>Predicted future <b>5.71 cm</b></div><i></i></a></article>
-<article id="worlds"><small>2025</small><div><h3>GWM Worlds</h3><p>A world you can move through, generated from a single image.</p><a href="https://www.linkedin.com/posts/ziyitang_so-thrilled-to-share-our-latest-research-activity-7405063524844195840-RRk6">Demo</a></div></article>
-<article><small>2025</small><div><h3>Gen-4 References</h3><p>I led work on keeping subjects consistent across generated images.</p><a href="https://runwayml.com/research/introducing-runway-gen-4">Gen-4</a></div></article><article><small>2021–24</small><div><h3>CTRL-Labs</h3><p>Decoding handwriting from muscle signals at the wrist.</p></div></article></section>
+
 <section id="about"><h2>About</h2><div class="about"><p>I live in New York. I work on world models and robotics at <a href="https://runway.com/product/robotics">Runway</a> and make music as <a href="#music">_ZETA</a>.</p>
 <p>Previously at Meta, on neural interfaces at CTRL-Labs and recommendations for Instagram Reels.</p><p><a href="https://www.linkedin.com/in/ziyitang">Get in touch</a></p></div></section>
 </div></main><footer class="wrap">© 2026 Ziyi Tang <a href="#top">Back to top</a></footer></body></html>
