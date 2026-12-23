@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ziyi Tang</title>
-<meta name="description" content="Lifelong student of art and intelligence. Essays, notes, a visual atlas, music as _ZETA and work at Runway.">
+<meta name="description" content="Lifelong student of art and intelligence. Essays, a visual atlas, music as _ZETA and work at Runway.">
 <meta property="og:title" content="Ziyi Tang">
 <meta property="og:description" content="Lifelong student of art and intelligence">
 <meta property="og:type" content="website">
@@ -20,9 +20,24 @@
 #praxis .links a{white-space:nowrap}
 #atlas .atlas-link{border-top:0;margin-top:clamp(12px,2vw,32px)}
 .museum{display:block;width:100%;height:auto;min-width:0}
+
+#work article{display:grid;grid-template-columns:12% 34% minmax(0,1fr);align-items:start;gap:0;padding:36px 0}
+#work article>div:first-of-type{padding-right:clamp(18px,3vw,48px)}
+#work .previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-items:start;max-width:none}
+#work .previews a{display:block;min-width:0;white-space:normal;text-decoration:none;color:inherit;font:16px/1.3 Arial,sans-serif}
+#work .previews img{width:100%;display:block;aspect-ratio:1.82;object-fit:cover;background:white;border:1px solid #0001;object-position:center;margin:0 0 9px}
+#work .previews a:hover{color:#4639c0;text-decoration:underline}
+#work .previews a:only-child{grid-column:1/-1}
+#work .previews a:only-child img{aspect-ratio:2}
+#work .previews img.paper{object-position:center top}
+#work .previews .source{display:block;color:#65656b;font-size:14px;margin-top:4px}
+#work #praxis .previews a:first-child{grid-column:1/-1}
+#work #praxis .previews a:first-child img{aspect-ratio:1.65}
+@media(max-width:950px){#work article{grid-template-columns:38% minmax(0,1fr);grid-template-rows:auto 1fr;gap:8px 0}#work article small{grid-column:1}#work article>div:first-of-type{grid-column:1}#work .previews{grid-column:2;grid-row:1/3}}
+@media(max-width:720px){#work article{display:block;padding:25px 0}#work article small{display:block;margin:0 0 10px}#work article>div:first-of-type{padding:0}#work .previews{margin-top:18px;gap:16px 12px}#work .previews a{font-size:15px}#work .previews .source{font-size:14px}#work .previews img{margin-bottom:6px}}
 </style></head><body id="top">
 <header class="wrap"><a class="brand" href="#top" aria-label="Ziyi Tang home"><img src="mark.svg" width="42" height="38" alt=""></a>
-<button class="menu" aria-controls="nav" aria-expanded="false" hidden>Menu</button><nav id="nav"><a href="#work">Work</a><a href="#essays">Essays</a><a href="#notes">Notes</a><a href="atlas.html">Atlas</a><a href="#music">Music</a><a href="#about">About</a></nav></header>
+<button class="menu" aria-controls="nav" aria-expanded="false" hidden>Menu</button><nav id="nav"><a href="#work">Work</a><a href="#essays">Essays</a><a href="atlas.html">Atlas</a><a href="#music">Music</a><a href="#about">About</a></nav></header>
 <main>
 <div class="cover wrap">
 <div class="intro">
@@ -39,11 +54,9 @@
 <script defer src="strings.js?v=6"></script>
 <div class="wrap">
 <section id="work"><h2 id="research">Work</h2>
-<article id="praxis"><small><span>Runway</span>2026</small><div><h3>Praxis-1</h3><p>Research Lead of Praxis-1, an open-weight model that predicts video and robot actions together.</p>
-<div class="links"><a href="https://runway.com/product/praxis">Project</a><a href="https://runway.com/research/praxis-1-video-pretraining-to-robot-control">Technical Report</a><a href="https://github.com/runwayml/praxis-1-oss">Code</a></div>
-</div></article>
-<article id="worlds"><small><span>Runway</span>2025–26</small><div><h3>GWM Worlds</h3><p>A world you can move through, generated from a single image.</p><div class="links"><a href="https://runway.com/research/introducing-runway-gwm-1#worlds-section">Worlds 1</a><a href="https://runway.com/research/introducing-gwm-worlds-2">Worlds 2</a></div></div></article>
-<article><small><span>Runway</span>2025</small><div><h3>Gen-4 References</h3><p>I led work on keeping subjects consistent across generated images.</p><a href="https://runway.com/research/introducing-runway-gen-4">Gen-4</a></div></article><article><small><span>Meta</span>2021–24</small><div><h3>Neuromotor Wristband</h3><p>At CTRL-Labs, I worked on decoding handwriting from muscle signals at the wrist.</p><a href="https://www.nature.com/articles/s41586-025-09255-w">Nature</a></div></article></section>
+<article id="praxis"><small><span>Runway</span>2026</small><div><h3>Praxis-1</h3><p>Research Lead of Praxis-1, an open-weight model that predicts video and robot actions together.</p></div><div class="previews"><a href="https://runway.com/product/praxis"><img class="thumb" src="previews/project.webp" alt="" loading="lazy">Project<span class="source">Runway</span></a><a href="https://runway.com/research/praxis-1-video-pretraining-to-robot-control"><img class="thumb" src="previews/report.webp" alt="" loading="lazy">Technical Report<span class="source">Runway Research</span></a><a href="https://github.com/runwayml/praxis-1-oss"><img class="thumb" src="previews/code.webp" alt="" loading="lazy">Code<span class="source">GitHub</span></a></div></article>
+<article id="worlds"><small><span>Runway</span>2025–26</small><div><h3>GWM Worlds</h3><p>A world you can move through, generated from a single image.</p></div><div class="previews"><a href="https://runway.com/research/introducing-runway-gwm-1#worlds-section"><img class="thumb" src="previews/worlds1.webp" alt="" loading="lazy">Worlds 1<span class="source">Runway Research</span></a><a href="https://runway.com/research/introducing-gwm-worlds-2"><img class="thumb" src="previews/worlds2.webp" alt="" loading="lazy">Worlds 2<span class="source">Runway Research</span></a></div></article>
+<article><small><span>Runway</span>2025</small><div><h3>Gen-4 References</h3><p>I led work on keeping subjects consistent across generated images.</p></div><div class="previews"><a href="https://runway.com/research/introducing-runway-gen-4"><img class="thumb" src="previews/gen4.webp" alt="" loading="lazy">Gen-4<span class="source">Runway Research</span></a></div></article><article><small><span>Meta</span>2021–24</small><div><h3>Neuromotor Wristband</h3><p>At CTRL-Labs, I worked on decoding handwriting from muscle signals at the wrist.</p></div><div class="previews"><a href="https://www.nature.com/articles/s41586-025-09255-w"><img class="paper" src="previews/nature.webp" alt="" loading="lazy">Neuromotor interface for human–computer interaction<span class="source">Nature · 2025</span></a></div></article></section>
 <section id="atlas">
 <a class="atlas-link" href="atlas.html">
 <div><h2>Atlas</h2><p>A timeline of Western painting</p><span>Open atlas</span></div>
@@ -51,13 +64,6 @@
 </a></section>
 <section id="essays"><h2 id="writing">Essays</h2>
 <a class="row feature" href="duality.html"><small>Mar 2026</small><span>Building Without “Duality”<em>Two years at Runway have made me suspicious of the word “mine.”</em></span><small>Work</small></a>
-</section>
-<section id="notes"><h2>Notes</h2>
-<a class="row" href="worlds.html"><small>Dec 2025</small><span>World models</span><small>AI</small></a>
-<a class="row" href="mondrian.html"><small>Sep 2025</small><span>Mondrian in New York</span><small>Art</small></a>
-<a class="row" href="polymyth.html"><small>Aug 2025</small><span>Polymyth</span><small>Games</small></a>
-<a class="row" href="limits.html"><small>Jul 2025</small><span>Style</span><small>Film</small></a>
-<a class="row" href="one-in-ten.html"><small>Jun 2025</small><span>One take in ten</span><small>Music</small></a>
 </section>
 <section id="music"><h2>Music</h2>
 <p>Melodic house &amp; techno · <a href="https://www.instagram.com/_zetamusic/">_ZETA</a></p><div class="tracks"><a href="https://www.instagram.com/_zetamusic/reel/DXZSKXqDjHv/">Mr. Venture wandering in NYC <small>2026</small></a>
