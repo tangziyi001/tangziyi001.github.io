@@ -2,102 +2,190 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Atlas — Ziyi Tang</title>
-<meta name="description" content="Painting and New York architecture. Selections from Ziyi Tang’s art history notes.">
+<meta name="description" content="A timeline of Western painting from Ziyi Tang’s art history notes.">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css?v=4">
 <script defer src="nav.js"></script>
-<link rel="stylesheet" href="atlas.css">
 <style>
-#pair{display:block;aspect-ratio:16/9}
-#pair .original,#pair .original img,.street img{width:100%;height:auto;display:block}
-#pair:not(.overlay) .detail,#pair.overlay .original{display:none}
-#pair.overlay{aspect-ratio:1.26;--width:50%}
-#pair .detail{position:absolute;top:0;bottom:0;left:50%;width:var(--width);transform:translateX(-50%);background:url("rouen.webp") 88.25% 50% / 370.37% auto no-repeat}
-#pair .detail.lit{background-position:11.65% 50%;clip-path:inset(0 0 0 var(--split))}
-#pair.overlay input{width:calc(var(--width) + 32px);margin:auto;touch-action:pan-y}
-#pair.overlay:after{left:calc(25% + var(--split) * .5)}
-#painting .plate{height:auto}
-#painting .plate img{width:100%;height:auto;max-height:none}
-.street{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.street a{display:block}
-.city .street figure{position:static;margin:0}
-.city .street{position:sticky;top:30px}
-.city .street figcaption{margin-top:9px}
-.photos{font:15px/1.5 Arial,sans-serif;color:#535359;margin:12px 0 0;letter-spacing:0}
-@media(max-width:800px){.city .street{position:static;margin-bottom:34px}}
-@media(max-width:620px){#pair.overlay{aspect-ratio:.764;--width:82.5%}#pair.overlay:after{left:calc(8.75% + var(--split) * .825)}}
+#zt-history{--rule:#d6d6d3;--sub:#58585b;--accent:#4639c0;--ink:#171718;font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);overflow-wrap:anywhere}
+#zt-history .atlas-name{font:400 clamp(48px,6vw,86px)/1 Georgia,serif;letter-spacing:-.055em;margin:28px 0 12px}
+#zt-history .subtitle{font:400 21px/1.55 "Songti SC","STSong",serif;letter-spacing:.05em;margin-bottom:32px}
+#zt-history .period{padding:0;margin:0 0 clamp(32px,5vw,65px)}
+#zt-history .period h2{color:var(--ink);font:500 clamp(21px,2.6vw,32px)/1.4 "Songti SC","STSong",serif;letter-spacing:0;margin:0;padding:0 0 14px;border-bottom:1px solid var(--ink)}
+#zt-history details{display:block;max-width:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+#zt-history summary{cursor:pointer;position:relative;list-style:none;display:grid;grid-template-columns:minmax(130px,24%) minmax(0,1fr);gap:6px 20px;align-items:baseline;padding:22px 34px 22px 0;letter-spacing:0;font:400 17px/1.5 Arial,sans-serif;color:var(--ink)}
+#zt-history summary::-webkit-details-marker{display:none}
+#zt-history summary:after{content:'+';position:absolute;top:20px;right:4px;color:var(--sub);font:400 22px/1.4 Arial}
+#zt-history details[open]>summary:after{content:'−'}
+#zt-history summary:hover,#zt-history details[open]>summary{color:var(--accent);text-decoration:none}
+#zt-history .year{font:14px/1.55 'Courier New',monospace;color:var(--sub)}
+#zt-history .style{font:500 clamp(18px,2.2vw,24px)/1.45 "Songti SC","STSong",serif}
+#zt-history .translation{display:block;font:400 16px/1.4 Georgia,serif;color:var(--sub);margin-top:3px}
+#zt-history .lines{margin:0 0 30px calc(24% + 12px);max-width:740px}
+#zt-history p{margin:0 0 12px;font:400 16px/1.85 Arial,"PingFang SC",sans-serif;color:var(--ink);text-wrap:pretty}
+#zt-history p.indent{margin-left:1em;color:var(--sub)}
+#zt-history figure{margin:20px 0}
+#zt-history img{display:block;max-width:100%;height:auto}
+#zt-history figcaption{font:14px/1.6 Georgia,serif;margin-top:7px;color:var(--sub)}
+@media(max-width:670px){#zt-history summary{grid-template-columns:minmax(0,1fr);padding-block:16px;gap:3px}#zt-history .lines{margin-left:0}#zt-history .year:empty{display:none}#zt-history p.indent{margin-left:.6em}#zt-history summary:after{top:14px}}
 </style></head><body id="top">
 <header class="wrap"><a class="brand" href="index.html#top" aria-label="Ziyi Tang home"><img src="mark.svg" width="42" height="38" alt=""></a>
 <button class="menu" aria-controls="nav" aria-expanded="false" hidden>Menu</button><nav id="nav"><a href="index.html#work">Work</a><a href="index.html#essays">Essays</a><a href="index.html#notes">Notes</a><a href="#top" aria-current="page">Atlas</a><a href="index.html#music">Music</a><a href="index.html#about">About</a></nav></header>
-<main class="wrap atlas">
-<div class="mast"><div><h1>Atlas</h1><p class="photos">Photographs by Ziyi Tang</p></div><div class="links"><a href="#painting">Painting</a><a href="#architecture">Architecture</a></div></div>
-<div class="study">
-<div class="intro-study">
-<small>Claude Monet · 1894</small>
-<h2>Rouen Cathedral</h2>
-<p>What color is the stone?</p>
-<button id="compare" hidden aria-pressed="false" aria-controls="pair">Compare light</button>
-</div>
-<figure>
-<div id="pair">
-<a class="original" href="rouen.webp"><img src="rouen.webp" width="1536" height="864" alt="Two paintings of the west façade of Rouen Cathedral hanging together at the National Gallery of Art. Sunlight on the left, blue shadows on the right."></a>
-<div class="detail" aria-hidden="true"></div><div class="detail lit" aria-hidden="true"></div>
-<input type="range" min="0" max="100" value="50" aria-label="Reveal the sunlit façade from the right" hidden>
-</div>
-<figcaption><a href="https://www.nga.gov/artworks/46654-rouen-cathedral-west-facade-sunlight">West Façade, Sunlight</a> &amp; <a href="https://www.nga.gov/artworks/46524-rouen-cathedral-west-facade">West Façade</a> · National Gallery of Art, Washington</figcaption>
-</figure>
-</div>
-<section id="painting"><h2>Painting</h2>
-<div class="gallery">
-<figure>
-<a class="plate" href="couture.webp"><img src="couture.webp" loading="lazy" width="1536" height="864" alt="Visitors standing below the gilt frame of Thomas Couture’s banquet scene"></a>
-<figcaption><small>1847 · Paris</small><h3 lang="fr">Romains de la décadence</h3><p>Thomas Couture · <a href="https://www.musee-orsay.fr/en/artworks/romains-de-la-decadence-9493">Musée d’Orsay</a></p></figcaption>
-</figure>
-<figure>
-<a class="plate" href="sahara.webp"><img src="sahara.webp" loading="lazy" width="1536" height="864" alt="Guillaumet’s Sahara on a blue wall, the caravan almost lost in the light at the horizon"></a>
-<figcaption><small>1867 · Paris</small><h3 lang="fr">Le Sahara</h3><p>Gustave Guillaumet · <a href="https://www.musee-orsay.fr/en/artworks/le-sahara-9121">Musée d’Orsay</a></p></figcaption>
-</figure>
-</div>
-<a class="row" href="mondrian.html"><small>1942–43</small><span>Mondrian in New York</span><small>Note</small></a>
-</section>
-<section id="architecture"><h2>Architecture</h2>
-<div class="city">
-<div class="street">
-<figure><a href="centre.webp"><img src="centre.webp" loading="lazy" width="864" height="1536" alt="Looking up through the central arch of the Manhattan Municipal Building"></a><figcaption>1 Centre Street</figcaption></figure>
-<figure><a href="spruce.webp"><img src="spruce.webp" loading="lazy" width="864" height="1536" alt="The rippled steel façade of 8 Spruce Street above downtown Manhattan"></a><figcaption>8 Spruce Street</figcaption></figure>
-</div>
-<div class="walk"><h3>New York</h3>
-<ol>
-<li><small>1832</small><div><a href="https://merchantshouse.org/about/">Merchant’s House</a><p>Federal outside. Greek Revival inside.</p></div></li>
-<li><small>1842</small><div><a href="https://www.gsa.gov/real-estate/explore-historic-buildings/explore-by-timeline/the-new-nation-17831860">Federal Hall</a><p>Greek Revival</p></div></li>
-<li><small>1846</small><div><a href="https://www.trinitywallstreet.org/">Trinity Church</a><p>Gothic Revival</p></div></li>
-<li><small>1911</small><div><a href="https://www.nypl.org/about/locations/schwarzman/facts">New York Public Library</a><p>Beaux-Arts · Carrère &amp; Hastings</p></div></li>
-<li><small>1913</small><div><a href="https://s-media.nyc.gov/agencies/lpc/lp/0266.pdf">Grand Central Terminal</a><p>Beaux-Arts · Reed &amp; Stem, Warren &amp; Wetmore</p></div></li>
-<li><small>1914</small><div><a href="https://www.nyc.gov/site/dcas/business/dcasmanagedbuildings/david-n-dinkins-manhattan-municipal-building.page">Manhattan Municipal Building</a><p>McKim, Mead &amp; White</p></div></li>
-<li><small>1930</small><div><a href="https://s-media.nyc.gov/agencies/lpc/lp/0992.pdf">Chrysler Building</a><p>Art Deco · William Van Alen</p></div></li>
-<li><small>1952</small><div><a href="https://www.som.com/news/building-of-the-day-lever-house/">Lever House</a><p>International Style · SOM</p></div></li>
-<li><small>1958</small><div><a href="https://sah-archipedia.org/buildings/NY-01-061-0005">Seagram Building</a><p>International Style · Mies van der Rohe and Philip Johnson</p></div></li>
-<li><small>1984</small><div><a href="https://s-media.nyc.gov/agencies/lpc/lp/2600.pdf">550 Madison Avenue</a><p>Postmodernism · Philip Johnson and John Burgee</p></div></li>
-<li><small>2011</small><div><a href="https://www.wsp.com/en-us/projects/8-spruce-street">8 Spruce Street</a><p>Deconstructivism · Frank Gehry</p></div></li>
-</ol>
-</div>
-</div></section>
-</main>
+<main class="wrap"><div id="zt-history" lang="zh-Hans"><h1 class="atlas-name" lang="en">Atlas</h1><div class="subtitle">西方艺术史 · 绘画</div>
+<section class="period" id="era-1"><h2>古代 – 中世纪之前</h2>
+<details><summary><span class="year">公元前 5 世纪–公元 4 世纪</span><span class="style">古希腊与古罗马艺术<span class="translation" lang="en">Classical Antiquity</span></span></summary>
+<div class="lines"><p>理想化人体、神话题材。</p></div></details>
+<details><summary><span class="year">4–15 世纪</span><span class="style">拜占庭艺术<span class="translation" lang="en">Byzantine</span></span></summary>
+<div class="lines"><p>金色背景马赛克、宗教圣像，平面化构图、正面凝视。</p></div></details>
+<details><summary><span class="year">5–15 世纪</span><span class="style">中世纪艺术<span class="translation" lang="en">Medieval</span></span></summary>
+<div class="lines"><p>罗马式（Romanesque, 10–12 世纪）：厚墙小窗，半圆拱，教堂壁画。</p>
+<p>哥特式（Gothic, 12–15 世纪）：尖拱、飞扶壁、彩色玻璃（巴黎圣母院、沙特尔主教座堂）。</p></div></details></section>
+<section class="period" id="era-2"><h2>文艺复兴 – 洛可可</h2>
+<details><summary><span class="year">14–16 世纪</span><span class="style">意大利文艺复兴<span class="translation" lang="en">Italian Renaissance</span></span></summary>
+<div class="lines"><p>人文主义、科学透视法、古典复兴。</p>
+<p>早期：乔托（Giotto）、契马布埃（Cimabue）、杜乔（Duccio）、马萨乔（Masaccio）、Fra Angelico、Piero della Francesca、波提切利。</p>
+<p class="indent">乔托：《圣母登极》（Ognissanti Madonna, c. 1300–05, 乌菲兹）</p>
+<p class="indent">《Stefaneschi 三联画》（Stefaneschi Triptych, 1315–20, 乔托及工作坊, 梵蒂冈 Pinacoteca）</p>
+<p class="indent">契马布埃：《圣母登极》（Santa Trinita Maestà, c. 1290–1300, 乌菲兹）</p>
+<p class="indent">杜乔：《圣母登极》（Rucellai Madonna, 1285, 乌菲兹）</p>
+<p class="indent">Piero della Francesca：《乌尔比诺公爵夫妇双联像》（Diptych of Federico da Montefeltro and Battista Sforza, c. 1473–75, 乌菲兹）</p>
+<p class="indent">波提切利：《维纳斯的诞生》（The Birth of Venus, c. 1485, 乌菲兹）、<wbr>《春》（Primavera, c. 1480, 乌菲兹）</p>
+<p>盛期三杰：达·芬奇、米开朗基罗、拉斐尔。</p>
+<p class="indent">达芬奇：《天使报喜》（Annunciation, c. 1472, 乌菲兹）、<wbr>《博士来朝》（Adoration of the Magi, 1481, 未完成, 乌菲兹）、<wbr>《圣杰罗姆》（St. Jerome in the Wilderness, c. 1480, 未完成, 梵蒂冈 Pinacoteca）、<wbr>《吉内薇拉·德·本奇》（Ginevra de' Benci, c. 1474/1478, 华盛顿国家美术馆, 达·芬奇在美洲的唯一画作, 背面绘有杜松枝与月桂棕榈花环）、<wbr>《蒙娜丽莎》（Mona Lisa, 1503–1506, 卢浮宫）、<wbr>《岩间圣母》（Virgin of the Rocks, c. 1483–1486, 卢浮宫）、<wbr>《施洗者圣约翰》（St. John the Baptist, c. 1508–1519, 卢浮宫）</p>
+<p class="indent">米开朗基罗：</p>
+<p class="indent">《圣家族》（Doni Tondo, c. 1507, 乌菲兹）</p>
+<p class="indent">西斯廷礼拜堂天顶画（Sistine Chapel Ceiling, 1508–12, 梵蒂冈, 含《创造亚当》)、<wbr>《最后的审判》（The Last Judgment, 1536–41, 西斯廷祭坛墙）、<wbr>《圣母怜子像》（Pietà, 1498–99, 雕塑, 圣彼得大教堂）、<wbr>《大卫》（David, 1501–04, 雕塑, 学院美术馆）、<wbr>《圣马太》（St. Matthew, 1503–06, 未完成, 学院美术馆）、<wbr>《囚徒》系列（Prisoners, c. 1519–34, 未完成, 学院美术馆；两件著名《奴隶》1513 藏卢浮宫）</p>
+<p class="indent">拉斐尔：</p>
+<p class="indent">《Alba 圣母》（The Alba Madonna, c. 1509–11, 华盛顿国家美术馆藏, 圆形构图 tondo, 圣母、圣婴与小施洗约翰,)</p>
+<p class="indent">《Colonna 祭坛画》主板（Colonna Altarpiece, c. 1503–05, 大都会本馆藏, 早期翁布里亚时期, 17 世纪拆散，2006 年大都会展览为拆散后首次完整重组）</p>
+<p class="indent">《独角兽女郎》（Portrait of a Lady with a Unicorn, c. 1505–06, 博尔盖塞藏, 少女怀抱独角兽, 象征贞洁）</p>
+<p class="indent">《金翅雀圣母》（Madonna of the Goldfinch, c. 1506, 乌菲兹）、<wbr>《教皇利奥十世像》（Portrait of Pope Leo X with Two Cardinals, c. 1518, 乌菲兹）、<wbr>《雅典学院》（The School of Athens, 1509–11, 梵蒂冈 Stanza della Segnatura）、<wbr>《圣礼之争》（Disputation of the Holy Sacrament, 1509–10, 同上）、<wbr>《Parnassus》《Borgo 大火》（Stanze di Raffaello）、<wbr>《基督变容》（Transfiguration, 1516–20, 梵蒂冈 Pinacoteca, 他最后一幅画）、<wbr>《卸下圣体》（Deposition / Borghese Entombment, 1507, 博尔盖塞）</p>
+<p class="indent">西斯廷礼拜堂侧墙湿壁画：波提切利、Ghirlandaio、Perugino、Rosselli（1481–82, 早期文艺复兴大师群展）</p>
+<p>威尼斯画派：贝利尼、乔尔乔内、提香、丁托列托、委罗内塞。</p>
+<p class="indent">提香：《乌尔比诺的维纳斯》（Venus of Urbino, 1538, 乌菲兹）、<wbr>《花神》（Flora, c. 1517, 乌菲兹）、<wbr>《圣爱与俗爱》（Sacred and Profane Love, c. 1514, 博尔盖塞）</p></div></details>
+<details><summary><span class="year">15–16 世纪</span><span class="style">北方文艺复兴<span class="translation" lang="en">Northern Renaissance</span></span></summary>
+<div class="lines"><p>油画技法、极致细节与隐藏象征（disguised symbolism）；天主教勃艮第宫廷与市民赞助，服务私人虔敬（凡·艾克、博斯均卒于 1517 年宗教改革之前）。</p>
+<p>代表：扬·凡·艾克（Jan van Eyck）、丢勒（Dürer）、博斯（Bosch）、老彼得·勃鲁盖尔（Bruegel）。</p></div></details>
+<details><summary><span class="year">c. 1520–1590</span><span class="style">矫饰主义<span class="translation" lang="en">Mannerism</span></span></summary>
+<div class="lines"><p>拉长的比例、复杂姿态、人造光与紧张感。</p>
+<p>代表：帕米贾尼诺（Parmigianino）、Pontormo、Rosso Fiorentino、Bronzino、柯雷乔（Correggio, 过渡）、埃尔·格列柯。</p>
+<p class="indent">帕米贾尼诺：《长颈圣母》（Madonna with the Long Neck, 1534–40, 乌菲兹）</p>
+<p class="indent">Bronzino：《Eleonora di Toledo 与儿子像》（Portrait of Eleonora di Toledo with her son Giovanni, c. 1545, 乌菲兹）</p>
+<p class="indent">柯雷乔：《达娜厄》（Danaë, c. 1531, 博尔盖塞）</p></div></details>
+<details><summary><span class="year">1600–1750</span><span class="style">巴洛克<span class="translation" lang="en">Baroque</span></span></summary>
+<div class="lines"><p>戏剧性，强烈光影（明暗对照法 chiaroscuro），动态张力，舞台感。</p>
+<p>意大利巴洛克：卡拉瓦乔、贝尼尼（雕塑）、Annibale Carracci、Artemisia Gentileschi。</p>
+<p class="indent">卡拉瓦乔：《音乐家们》（The Musicians, c. 1597, 大都会）、<wbr>《美杜莎》（Medusa, 1597, 乌菲兹）、<wbr>《年轻的酒神巴克斯》（Bacchus, c. 1596, 乌菲兹）、<wbr>《以撒献祭》（Sacrifice of Isaac, 1603, 乌菲兹）、<wbr>《捧果篮的男孩》（Boy with a Basket of Fruit, c. 1593, 博尔盖塞）、<wbr>《病态的酒神巴克斯》（Young Sick Bacchus, c. 1593, 博尔盖塞）、<wbr>《圣杰罗姆写作》（Saint Jerome Writing, c. 1605–06, 博尔盖塞）、<wbr>《大卫与歌利亚》（David with the Head of Goliath, c. 1610, 博尔盖塞, 晚期, 把自己的脸画成歌利亚的头）、<wbr>《圣母与圣子和圣安妮》（Madonna and Child with St. Anne / dei Palafrenieri, 1605–06, 博尔盖塞）、<wbr>《施洗者约翰》（John the Baptist, c. 1610, 博尔盖塞）、<wbr>《基督下葬》（The Entombment of Christ, 1603–04, 梵蒂冈 Pinacoteca）</p>
+<p class="indent">Artemisia Gentileschi：《朱迪斯斩首荷罗孚尼》（Judith Slaying Holofernes, c. 1620, 乌菲兹）</p>
+<p class="indent">贝尼尼（雕塑）：《阿波罗与达芙妮》（Apollo and Daphne, 1622–25, 博尔盖塞）、<wbr>《普路托劫持珀耳塞福涅》（The Rape of Proserpina, 1621–22, 博尔盖塞）、<wbr>《大卫》（David, 1623–24, 博尔盖塞）、<wbr>《埃涅阿斯、安喀塞斯与阿斯卡尼俄斯》（Aeneas, Anchises, and Ascanius, 1618–19, 博尔盖塞）</p>
+<p>荷兰黄金时代（Dutch Golden Age, 17 世纪）：伦勃朗、维米尔、Frans Hals、Ruisdael（风景）。</p>
+<p class="indent">维米尔：《戴珍珠耳环的少女》（c. 1665, 海牙莫瑞泰斯）、<wbr>《持天平的女子》（Woman Holding a Balance, c. 1664, 华盛顿国家美术馆, 女子手持空天平, 身后挂《最后的审判》, 寓意内心的衡量与平衡）</p>
+<p>西班牙黄金时代（Spanish Golden Age, 17 世纪）：委拉斯开兹、Zurbarán、Murillo、Ribera。</p>
+<p class="indent">委拉斯开兹（Diego Velázquez）：《宫娥图》（Las Meninas, 1656, 普拉多）</p>
+<p>佛兰德斯巴洛克：鲁本斯、Van Dyck。</p></div></details>
+<details><summary><span class="year">17 世纪</span><span class="style">法国古典主义<span class="translation" lang="en">French Classicism</span></span></summary>
+<div class="lines"><p>理性、秩序、历史画、理想风景。</p>
+<p>代表：普桑（Poussin）、克劳德·洛兰（Claude Lorrain）。</p>
+<p class="indent">普桑：《阿卡迪亚的牧人》（Les Bergers d'Arcadie, 1637–38, 卢浮宫）</p></div></details>
+<details><summary><span class="year">1700–1770</span><span class="style">洛可可<span class="translation" lang="en">Rococo</span></span></summary>
+<div class="lines"><p>华丽轻盈、宫廷趣味、田园爱情题材。</p>
+<p>代表：华托（Watteau）、布歇（Boucher）、弗拉戈纳尔（Fragonard）。</p></div></details></section>
+<section class="period" id="era-3"><h2>启蒙 – 19 世纪</h2>
+<details><summary><span class="year">1750–1830</span><span class="style">新古典主义<span class="translation" lang="en">Neoclassicism</span></span></summary>
+<div class="lines"><p>强调理性、道德、牺牲、共和国价值，是启蒙与革命时代的艺术。</p>
+<p>代表：雅克-路易·大卫、安格尔、卡诺瓦（雕塑）。</p>
+<p class="indent">大卫：《苏格拉底之死》（The Death of Socrates, 1787, 大都会）、<wbr>《荷拉斯兄弟之誓》（Oath of the Horatii, 1784, 卢浮宫）、<wbr>《马拉之死》（The Death of Marat, 1793, 卢浮宫, 画室复制版）、<wbr>《拿破仑加冕礼》（The Coronation of Napoleon, 1805–1807, 卢浮宫）、<wbr>《拿破仑加冕礼》第二版本（The Coronation of Napoleon, replica, 凡尔赛宫）</p>
+<p class="indent">卡诺瓦（Canova, 雕塑）：《保琳·波拿巴像》（Paolina Borghese as Venus Victrix, 1805–08, 博尔盖塞）</p></div></details>
+<details><summary><span class="year">1800–1850</span><span class="style">浪漫主义<span class="translation" lang="en">Romanticism</span></span></summary>
+<div class="lines"><p>强调情感、自然力量、历史的戏剧性，反对新古典主义的冷静理性。笔触因人而异：德拉克洛瓦、透纳一路松动奔放，弗里德里希、籍里柯则仍是学院式的精细平滑。</p>
+<p>代表：德拉克洛瓦、透纳、戈雅、Géricault、Friedrich。</p>
+<p>注：戈雅横跨晚期洛可可宫廷画 → 启蒙肖像 → 黑色绘画，是过渡型人物，常被视作浪漫主义先声。</p>
+<p class="indent">德拉克洛瓦：《自由引导人民》（1830, 卢浮宫）</p>
+<p class="indent">透纳（J.M.W. Turner）：《Modern Rome – Campo Vaccino》（《近代罗马——牛市广场》, 1839, Getty）</p></div></details>
+<details><summary><span class="year">1830s–1890s</span><span class="style">学院派 / 美术学院派<span class="translation" lang="en">Academic Art / Beaux-Arts</span></span></summary>
+<div class="lines"><p>追求高度完成度（fini，肤色光滑如瓷器）与理想化，构图庄重、静态，理性、对称，喜好神话、宗教、历史或理想化的肖像。</p>
+<p>代表：安格尔（晚期）、Cabanel、Bouguereau、Gérôme、Winterhalter（宫廷画师）。</p>
+<p class="indent">温特哈尔特（Winterhalter）：《莱奥尼拉公主像》（Portrait of Princess Leonilla zu Sayn-Wittgenstein-Sayn, 1843, Getty）</p></div></details>
+<details><summary><span class="year">1840s–1870s</span><span class="style">现实主义<span class="translation" lang="en">Realism</span></span></summary>
+<div class="lines"><p>关注普通人的生活与社会矛盾，拒绝理想化。</p>
+<p>代表：库尔贝（《画家的画室》，《奥尔南的葬礼》）、Daumier。</p>
+<p>巴比松画派（Barbizon School, 现实主义近邻 / 前身）：米勒（《拾穗者》）、Corot、Théodore Rousseau。</p></div></details>
+<details><summary><span class="year">与学院派 / 印象派并行</span><span class="style">镀金时代肖像 / Belle Époque 肖像</span></summary>
+<div class="lines"><p>约翰·辛格·萨金特（John Singer Sargent）：受 Velázquez 与 Frans Hals 影响，技法华丽精准，常被归入晚期学院派 / 美国镀金时代肖像。</p>
+<p class="indent">Sargent：《Madame X》（Portrait of Madame X, 1883–84, 大都会）</p></div></details>
+<details><summary><span class="year">1870s–1880s</span><span class="style">印象派<span class="translation" lang="en">Impressionism</span></span></summary>
+<div class="lines"><p>光影与瞬间感受，户外写生（en plein air），可见笔触。</p>
+<p>代表：莫奈、雷诺阿、德加（芭蕾舞女）、Pissarro、Sisley、Manet（前印象派 / 桥梁人物）、Berthe Morisot。</p>
+<p class="indent">莫奈：《印象·日出》（Impression, Sunrise, 1872, 巴黎 Marmottan Monet）、<wbr>《撑阳伞的女人——莫奈夫人与她的儿子》（Woman with a Parasol – Madame Monet and Her Son, 1875, 华盛顿国家美术馆, 模特为妻子卡米尔与儿子让, 逆光低视角）、<wbr>《鲁昂大教堂西立面·阳光下》与《鲁昂大教堂西立面》（Rouen Cathedral, West Façade, Sunlight / Rouen Cathedral, West Façade, 均 1894, 华盛顿国家美术馆, 系列绘画: 同一立面在不同光线下的两幅并置）、<wbr>《日出（海景）》（Sunrise (Marine), 1873, Getty）</p><figure><a href="rouen.webp"><img src="rouen.webp" loading="lazy" width="1536" height="864" alt="莫奈《鲁昂大教堂西立面·阳光下》与《鲁昂大教堂西立面》"></a><figcaption>Claude Monet · 1894 · National Gallery of Art, Washington · Photo by Ziyi Tang</figcaption></figure>
+<p class="indent">雷诺阿：《朱莉·马内》（Julie Manet，又名《抱猫的孩子》, 1887, 奥赛）、<wbr>《城市之舞》（Dance in the City, 1883, 奥赛）</p>
+<p class="indent">德加：《苦艾酒》（Dans un café / L'Absinthe, 1875–76, 奥赛）、<wbr>《舞蹈课》（La Classe de danse, 1873–76, 奥赛；另有大都会版，1874）</p></div></details>
+<details><summary><span class="year">1880s–1900s</span><span class="style">后印象派<span class="translation" lang="en">Post-Impressionism</span></span></summary>
+<div class="lines"><p>各自风格化：梵高（情感）、塞尚（结构）、高更（象征/原始主义）、修拉与 Signac（点彩 / Pointillism）、Toulouse-Lautrec。</p>
+<p class="indent">梵高：《星夜》（The Starry Night, 1889, MoMA）、<wbr>《鸢尾花》（Irises, 1889, Getty）、<wbr>《自画像》（Self-Portrait, 1889, 华盛顿国家美术馆, 圣雷米疗养院病后初愈所作, 蓝色漩涡笔触, 手持调色板与画笔）</p>
+<p class="indent">塞尚：《浴者》（The Bather, c. 1885, MoMA）、<wbr>《大浴女》（Les Grandes Baigneuses 系列, 1890s–1906）、<wbr>《苹果与桃子静物》（Still Life with Apples and Peaches, c. 1905, 华盛顿国家美术馆, 晚期静物, 水果以几何体块构建, 桌面倾斜多视角）</p></div></details></section>
+<section class="period" id="era-4"><h2>20 世纪初 – 现代主义</h2>
+<details><summary><span class="year">1880s–1910s</span><span class="style">象征主义<span class="translation" lang="en">Symbolism</span></span></summary>
+<div class="lines"><p>1886 年 Moréas 宣言命名，与后印象派同期平行</p><p>梦幻、神秘，反对写实与科学理性，转向梦境、神话、内心世界。</p>
+<p>代表：莫罗（Moreau，象征主义先驱 / 奠基者）、Odilon Redon、Puvis de Chavannes、克里姆特（维也纳分离派）、蒙克。</p>
+<p class="indent">莫罗：《俄狄浦斯与斯芬克斯》（Oedipus and the Sphinx, 1864, 大都会）</p>
+<p class="indent">Odilon Redon：Domecy 城堡装饰板系列（含《黄底上的树》Arbres sur un fond jaune, 1900–01, 奥赛）</p></div></details>
+<details><summary><span class="year">1890s–1910s</span><span class="style">维也纳分离派 / 新艺术绘画<span class="translation" lang="en">Vienna Secession / Art Nouveau</span></span></summary>
+<div class="lines"><p>装饰性、平面化、金色与花纹。</p>
+<p>代表：克里姆特（Klimt）；Mucha 属巴黎新艺术；Schiele 受分离派影响、后属表现主义。</p></div></details>
+<details><summary><span class="year">1905–1908</span><span class="style">野兽派<span class="translation" lang="en">Fauvism</span></span></summary>
+<div class="lines"><p>1905–1908为运动本体，风格延续至约 1910</p><p>主观强烈用色、平面化。</p>
+<p>代表：马蒂斯（Matisse）、Derain、Vlaminck。</p>
+<p class="indent">马蒂斯：《舞蹈 I》（Dance (I), 1909, MoMA；终版《舞蹈》1910 在冬宫）</p></div></details>
+<details><summary><span class="year">1905–1930s</span><span class="style">表现主义<span class="translation" lang="en">Expressionism</span></span></summary>
+<div class="lines"><p>主要在德国</p><p>主观情感扭曲形象与色彩。</p>
+<p>桥社（Die Brücke）：Kirchner、Heckel；青骑士（Der Blaue Reiter）：康定斯基、Marc、Macke。</p>
+<p>先声：蒙克《呐喊》（1893, 奥斯陆国家博物馆版；另有版本藏奥斯陆蒙克博物馆）。</p></div></details>
+<details><summary><span class="year">1907–1914</span><span class="style">立体主义<span class="translation" lang="en">Cubism</span></span></summary>
+<div class="lines"><p>多视角分解几何、拼贴。</p>
+<p>代表：毕加索、布拉克、Juan Gris、Léger。</p>
+<p class="indent">毕加索：《三个乐师》（Three Musicians, 1921, MoMA / Philadelphia 两版本, 照片为 MoMA 版）</p></div></details>
+<details><summary><span class="year">1909–1916</span><span class="style">未来主义<span class="translation" lang="en">Futurism</span></span></summary>
+<div class="lines"><p>1909–1916为第一未来主义 / 英雄期，第二未来主义延续至 1940s, 意大利</p><p>颂扬速度、机器、城市与暴力。</p>
+<p>代表：博丘尼（Umberto Boccioni）、Balla、Severini；理论家 Marinetti。</p></div></details>
+<details><summary><span class="year">1915–1920s</span><span class="style">至上主义<span class="translation" lang="en">Suprematism</span></span></summary>
+<div class="lines"><p>俄国</p><p>纯几何与精神性。</p>
+<p>代表：马列维奇（Malevich）：《白上之白》（White on White, 1918, MoMA）</p></div></details>
+<details><summary><span class="year">1915–1930s</span><span class="style">俄罗斯构成主义<span class="translation" lang="en">Constructivism</span></span></summary>
+<div class="lines"><p>俄国 / 苏联</p><p>艺术服务于工业与社会建设，强调材料与结构。</p>
+<p>代表：塔特林（Tatlin）、罗德钦科（Rodchenko）、El Lissitzky、加博（Gabo）。</p></div></details>
+<details><summary><span class="year">1917–c. 1931</span><span class="style">荷兰风格派<span class="translation" lang="en">De Stijl</span></span></summary>
+<div class="lines"><p>蒙德里安的新造型主义（Neo-Plasticism）：仅用水平/垂直线 + 三原色 + 黑白灰（注：van Doesburg 后以斜线发展元素主义，1923 年两人因此决裂）。</p>
+<p>代表：蒙德里安、Theo van Doesburg。</p>
+<p class="indent">蒙德里安：《百老汇的布吉伍吉》（Broadway Boogie Woogie, 1942–43, MoMA）</p></div></details>
+<details><summary><span class="year">1916–1924</span><span class="style">达达主义<span class="translation" lang="en">Dada</span></span></summary>
+<div class="lines"><p>反艺术、反理性，针对一战的虚无回应。</p>
+<p>代表：杜尚《泉》、Hans Arp、Hannah Höch、Man Ray。</p></div></details>
+<details><summary><span class="year">1924–1940s</span><span class="style">超现实主义<span class="translation" lang="en">Surrealism</span></span></summary>
+<div class="lines"><p>弗洛伊德式梦境与潜意识。</p>
+<p>代表：达利、马格利特、米罗、Max Ernst、Tanguy；女性艺术家 Leonora Carrington、Remedios Varo。</p>
+<p class="indent">达利：《记忆的永恒》（The Persistence of Memory, 1931, MoMA）</p></div></details></section>
+<section class="period" id="era-5"><h2>20 世纪中期 – 后现代前夜</h2>
+<details><summary><span class="year">1940s–50s</span><span class="style">抽象表现主义<span class="translation" lang="en">Abstract Expressionism</span></span></summary>
+<div class="lines"><p>纽约学派</p><p>行动绘画（Action Painting）：波洛克、de Kooning、Franz Kline。（照片为波洛克《One: Number 31, 1950》, MoMA；按画幅比例推断, 高置信度, 非像素级对位）</p>
+<p>色域绘画（Color Field）：罗斯科：《No. 10》（No. 10, 1950, MoMA, 布面油画 229.6 × 145.1 cm, Gallery 403 在展）、Newman、Still。</p></div></details>
+<details><summary><span class="year"></span><span class="style">波普艺术<span class="translation" lang="en">Pop Art</span></span></summary>
+<div class="lines"><p>英国波普（1950s 中–60s）：Hamilton、Paolozzi。</p>
+<p>美国波普（1960s）：沃霍尔、利希滕斯坦、Oldenburg、Rosenquist；Jasper Johns 与 Rauschenberg 为波普先驱（新达达），介于抽象表现主义与波普之间。</p>
+<p class="indent">沃霍尔：《金宝汤罐头》（Campbell's Soup Cans, 1962, MoMA）</p></div></details>
+<details><summary><span class="year">1960s–70s</span><span class="style">极简主义<span class="translation" lang="en">Minimalism</span></span></summary>
+<div class="lines"><p>工业材料、几何重复、去主观化。</p>
+<p>代表：Donald Judd、Dan Flavin、Carl Andre、Agnes Martin、Sol LeWitt（横跨极简与观念）。</p></div></details>
+<details><summary><span class="year">1960s–70s</span><span class="style">观念艺术<span class="translation" lang="en">Conceptual Art</span></span></summary>
+<div class="lines"><p>"观念大于形式"。</p>
+<p>代表：Sol LeWitt、Joseph Kosuth、Lawrence Weiner、On Kawara。</p></div></details>
+<details><summary><span class="year">1960s–70s</span><span class="style">大地艺术<span class="translation" lang="en">Land Art</span></span></summary>
+<div class="lines"><p>代表：Robert Smithson《螺旋防波堤》（1970）、Walter De Maria、Michael Heizer、Christo &amp; Jeanne-Claude。</p></div></details></section>
+<section class="period" id="era-6"><h2>后现代 – 当代艺术</h2>
+<details><summary><span class="year">1970s–1990s</span><span class="style">后现代艺术<span class="translation" lang="en">Postmodernism</span></span></summary>
+<div class="lines"><p>反讽、拼贴、挪用、多元，质疑宏大叙事。</p>
+<p>代表：Cindy Sherman、Jeff Koons、Barbara Kruger、Basquiat、Schnabel。</p></div></details>
+<details><summary><span class="year"></span><span class="style">行为艺术<span class="translation" lang="en">Performance Art</span></span></summary>
+<div class="lines"><p>玛丽娜·阿布拉莫维奇、Chris Burden、Yoko Ono。</p></div></details>
+<details><summary><span class="year">1970s–至今</span><span class="style">当代艺术<span class="translation" lang="en">Contemporary Art</span></span></summary>
+<div class="lines"><p>滚动概念，各馆界定不一</p><p>村上隆（超扁平）、艾未未（装置 / 社会参与）、Julie Mehretu（抽象）、Olafur Eliasson（装置）、Kara Walker、Kerry James Marshall、David Hockney（晚期）。</p></div></details></section></div></main>
 <footer class="wrap"><a href="index.html">Ziyi Tang</a><a href="#top">Back to top</a></footer>
-<script>
-const compare = document.querySelector('#compare')
-const pair = document.querySelector('#pair')
-const range = pair.querySelector('input')
-compare.hidden = false
-function reveal() {
-  pair.style.setProperty('--split', range.value+'%')
-  range.setAttribute('aria-valuetext', (100-range.value)+'% sunlight')
-}
-compare.addEventListener('click',()=>{
-  const overlay=pair.classList.toggle('overlay')
-  compare.textContent=overlay?'Side by side':'Compare light'
-  compare.setAttribute('aria-pressed',String(overlay))
-  range.hidden=!overlay
-  if(overlay){range.value=50;reveal()}
-})
-range.addEventListener('input',reveal)
-</script></body></html>
+</body></html>
