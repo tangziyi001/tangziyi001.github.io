@@ -1,7 +1,7 @@
 (()=>{
 const el=document.querySelector('#strings'),c=el.querySelector('canvas'),ctx=c.getContext('2d'),motion=document.querySelector('#motion'),play=document.querySelector('#play');
 const {sin,cos,PI,exp}=Math, tau=2*PI;
-let t=0,live=!matchMedia('(prefers-reduced-motion: reduce)').matches,inView=true,w,h,grad,voices=[],frame,prev=-1,ac,master,last=-1,press=false,lastTime=-1000;
+let t=0,live=true,inView=true,w,h,grad,voices=[],frame,prev=-1,ac,master,last=-1,press=false,lastTime=-1000;
 const N=164,M=184,mesh=new Float32Array(N*M*2);
 function fit(){
  const dpr=Math.min(devicePixelRatio||1,2.5);
@@ -14,11 +14,11 @@ function draw(now){
  frame=0;
  if(!inView||document.hidden||w<1)return;
  if(prev>0&&now-prev<32){start();return}
- if(live&&prev>0)t+=Math.min(now-prev,65)*.00034;
+ if(live&&prev>0)t+=Math.min(now-prev,65)*.00085;
  prev=now;
  voices=voices.filter(v=>now-v.time<2200)
  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,idx=0;
- const phase=.32*sin(t),twist=.28*cos(.63*t);
+ const phase=.55*sin(t),twist=.43*cos(.71*t);
  for(let i=0;i<N;i++){
   let a=i*tau/N,u=cos(a),v=sin(a);
   let pulse=0;
@@ -47,12 +47,14 @@ function draw(now){
   }
   ctx.closePath();ctx.stroke();
  }
- c.style.opacity=1;el.style.backgroundImage="none";if(live||voices.length)start()
+ if(!el.classList.contains("drawn")){c.style.opacity=1;el.style.backgroundImage="none";el.classList.add("drawn")}if(live||voices.length)start()
 }
 function start(){if(!frame&&inView&&!document.hidden)frame=requestAnimationFrame(draw)}
-new ResizeObserver(fit).observe(el);
-new IntersectionObserver(([e])=>{inView=e.isIntersecting;if(inView)start()}).observe(el);
+fit();
+if(window.ResizeObserver)new ResizeObserver(fit).observe(el);else window.addEventListener('resize',fit);
+if(window.IntersectionObserver)new IntersectionObserver(([e])=>{inView=e.isIntersecting;if(inView)start()}).observe(el);
 document.addEventListener('visibilitychange',start);
+window.addEventListener('pageshow',fit);
 function label(){
  const name=live?'Pause motion':'Resume motion';motion.setAttribute('aria-label',name);motion.title=name;motion.textContent=live?'Ⅱ':'▷'
 }
@@ -89,6 +91,6 @@ play.onclick=()=>{
  if(play.disabled)return;play.disabled=true;
  const seq=[[0,2,5,7,8,6,4,5],[1,3,4,6,9,8,7,4]][run++%2];
  seq.forEach((n,i)=>strike(n,[0,.09,.17,.32,.63,.97,1.16,1.52][i]));
- play.lastChild.textContent='Playing';setTimeout(()=>{play.disabled=false;play.lastChild.textContent='Play'},2450);
+ play.lastChild.textContent='Playing';setTimeout(()=>{play.disabled=false;play.lastChild.textContent='Play sound'},2450);
 };
 })();
